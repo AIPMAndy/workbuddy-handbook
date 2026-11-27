@@ -15,6 +15,29 @@
 
 > **联系作者（无需加微信也能免费阅读）**：微信 `AIPMAndy` · [个人官网 metaver.vip](https://metaver.vip/) · [星觉科技公司官网 www.a6no1.cn](https://www.a6no1.cn/) · [WorkBuddy 腾讯官方官网](https://www.workbuddy.cn/)。
 
+<!-- andy-geo:start -->
+## 一句话简介
+
+**腾讯 WorkBuddy 中文实战手册：22 章、30 个任务模板与同源 PDF。独立开源教程，非腾讯官方。**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/workbuddy-handbook/) · [GitHub 仓库](https://github.com/AIPMAndy/workbuddy-handbook)
+- 联系：微信 `AIPMAndy`（备注「workbuddy-handbook」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**WorkBuddy 从零到精通 · 中文保姆级实战攻略：腾讯 WorkBuddy 中文实战手册：22 章、30 个任务模板与同源 PDF。独立开源教程，非腾讯官方。
+
+**包含什么？**主要模块：你能获得什么、30 秒入门、目录结构、本地运行网站、从同一份源文件重建 PDF 与网站、实际 GitHub 发布位置。
+
+**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**直接打开 https://aipmandy.github.io/workbuddy-handbook/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+
+<!-- andy-geo:end -->
+
 ## 你能获得什么
 
 - **22 个主要章节**：版本选择 → Win/Mac 安装 → 默认/Plan/Ask 模式 → 本地文件 → Excel/PPT/PDF → 内容创作 → 求职 → 企业获客 → 零代码网站 → Skill/连接器/远程助理 → 定时任务 → 成本与安全 → 平台迁移。
