@@ -10,7 +10,7 @@ try:
  with sync_playwright() as pw:
   b=pw.chromium.launch(headless=True,executable_path='/usr/bin/chromium',args=['--no-sandbox','--disable-dev-shm-usage'])
   for w,h in [(1440,900),(390,844),(360,780),(1280,720)]:
-   page=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1)
+   page=b.new_page(locale='zh-CN',viewport={'width':w,'height':h},device_scale_factor=1)
    page.on('pageerror',lambda e:errors.append(f'{w} pageerror {e}'))
    page.set_content((R/'docs/index.html').read_text(encoding='utf-8'),wait_until='domcontentloaded')
    page.add_style_tag(content=(R/'docs/assets/style.css').read_text(encoding='utf-8'))
