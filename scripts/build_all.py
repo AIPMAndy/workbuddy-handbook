@@ -55,7 +55,7 @@ prompt_data=json.dumps({p['id']:p['prompt'] for p in PROMPTS},ensure_ascii=False
 print_meta=f'版本 v1.1 · 资料核验于 2026-11-14 · {section_count} 个主要章节 · {len(PROMPTS)} 个模板'
 site=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7fbf6"><title>WorkBuddy 实战手册 · 工时试算与 30 份任务模板｜Andy</title>
 <meta name="description" content="比较手动和 AI 加复核的工时，试算月度节省，再从 WorkBuddy 的 30 份模板中挑选任务。免费开放完整教程和 PDF。">
-<meta name="robots" content="index,follow"><link rel="canonical" href="{SITE_URL}"><meta property="og:type" content="website"><meta property="og:title" content="{OG_TITLE}"><meta property="og:description" content="{OG_DESC}"><meta property="og:url" content="{SITE_URL}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WorkBuddy 实战手册 · 工时试算与 30 份任务模板｜Andy"><meta name="twitter:description" content="比较手动和 AI 加复核的工时，试算月度节省，再从 WorkBuddy 的 30 份模板中挑选任务。免费开放完整教程和 PDF。"><meta name="twitter:image" content="{OG_IMAGE}">
+<meta name="robots" content="index,follow"><link rel="canonical" href="{SITE_URL}"><link rel="alternate" href="./llms.txt" type="text/plain" title="WorkBuddy 手册导读 / AI guide"><meta property="og:type" content="website"><meta property="og:title" content="{OG_TITLE}"><meta property="og:description" content="{OG_DESC}"><meta property="og:url" content="{SITE_URL}"><meta property="og:image" content="{OG_IMAGE}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="WorkBuddy 实战手册 · 工时试算与 30 份任务模板｜Andy"><meta name="twitter:description" content="比较手动和 AI 加复核的工时，试算月度节省，再从 WorkBuddy 的 30 份模板中挑选任务。免费开放完整教程和 PDF。"><meta name="twitter:image" content="{OG_IMAGE}">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'TechArticle','headline':'WorkBuddy 从零到精通：普通人用 AI Agent 完成真实工作的实战手册','dateModified':'2026-11-14','datePublished':'2026-11-14','inLanguage':'zh-CN','author':{'@type':'Person','name':'AI 酋长 Andy','url':'https://metaver.vip/'},'publisher':{'@type':'Organization','name':'星觉科技','url':'https://www.a6no1.cn/'},'isAccessibleForFree':True,'mainEntityOfPage':SITE_URL,'image':OG_IMAGE},ensure_ascii=False)}</script><meta property="og:image:alt" content="WorkBuddy 实战手册 · 工时试算与 30 份任务模板｜Andy">
 <meta property="og:locale" content="zh_CN">
@@ -239,7 +239,7 @@ Monthly tool cost   $42</span>
 </div>
       </section>
       <div id="edition" class="source-nag en-text" lang="en">
-        <div class="book-in"><p>The full reference, original exercises and PDF are in Chinese.</p><a href="#guide">Open Chinese reference <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+        <div class="book-in"><p>The full reference, original exercises and PDF are in Chinese. <a href="./llms.txt">AI guide (Chinese)</a></p><a href="#guide">Open Chinese reference <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
       </div>
   <div class="original-source" lang="zh-CN">
     <div class="read-return en-text" lang="en"><span>Chinese original</span><a href="#field-index">↑ English index</a></div>
@@ -248,7 +248,7 @@ Monthly tool cost   $42</span>
 <section class="calculator" id="calculator"><div class="section-kicker">VALUE / REALITY CHECK</div><h2>这个任务，真的替你省钱了吗？</h2><p>不要想当然地说“AI 提效 10 倍”。填入自己实测的数据，计算每月净节约的人工成本（不包含错误风险）。输入只在当前网页内计算，不发送给服务器。</p><form id="calc-form"><div class="calc-grid"><label>每月执行次数<input id="frequency" type="number" min="0" max="100000" step="1" value="12"></label><label>过去人工分钟/次<input id="manual" type="number" min="0" step="1" value="45"></label><label>AI + 人工复核分钟/次<input id="agent" type="number" min="0" step="1" value="18"></label><label>人工成本估值（元/小时）<input id="hourly" type="number" min="0" step="1" value="60"></label><label>月度新增订阅/积分成本（元）<input id="cost" type="number" min="0" step="1" value="40"></label></div><div class="calc-result"><div><span>每月净节省时间</span><strong id="saved-hours">5.4</strong><small>小时</small></div><div><span>估算月净价值</span><strong id="net-value">284</strong><small>元，未计错误与风险</small></div></div><div class="calc-fine">这里的默认数值仅用于演示计算器，不代表 WorkBuddy 实测、工资水平或真实回报。</div></form></section>
 <section class="guide" id="guide"><div class="section-kicker">FULL HANDBOOK</div><h2 class="intro-title">完整实战手册</h2><p class="intro-description">以下全部为正文，不锁章节、不需要登录。可按左侧目录阅读，或搜索浏览器页面查找关键词。</p><article class="prose">{web_content}</article></section>
 <div class="bottom-cta" id="contact"><span>BUILD · VERIFY · SHARE</span><h2>从一个能验收的任务开始，<br>把方法沉淀为自己的资产。</h2><p>手册、PDF、任务模板完全免费。需要一起完善企业 Agent 工作流，再考虑合作。</p><div class="bottom-links"><button id="copy-wechat" data-copy-wechat class="button primary" type="button">复制微信 AIPMAndy</button><a class="button light" href="https://metaver.vip/" target="_blank" rel="noopener">个人官网</a><a class="button light" href="https://www.a6no1.cn/" target="_blank" rel="noopener">星觉科技官网</a><a class="button light" href="{WORKBUDDY_URL}" target="_blank" rel="noopener">WorkBuddy 官方网站</a></div><div class="brand-directory"><div><small>个人微信 / WECHAT</small><span>AIPMAndy · 点击上方复制</span></div><div><small>个人官网 / PERSONAL</small><a href="{PERSONAL_URL}">metaver.vip ↗</a></div><div><small>企业官网 / BUSINESS</small><a href="{COMPANY_URL}">www.a6no1.cn ↗</a></div></div><p class="bottom-small">公众号搜索：AI 酋长 Andy · <a href="{REPO_URL}">GitHub 开源项目</a> · <a href="{WORKBUDDY_URL}">WorkBuddy 腾讯官方入口</a> · 与腾讯无商业从属关系</p></div></div></div></div>
-</main><footer lang="zh-CN" class="book-end"><div class="footer-brand">AI 酋长 Andy × 星觉科技 · <a href="{PERSONAL_URL}">个人官网</a> · <a href="{COMPANY_URL}">公司官网</a> · 微信 AIPMAndy</div><div>版本 v1.1 · 2026-11-14 · MIT · <a href="{REPO_URL}">查看 GitHub</a> · <a href="#top">回到顶部 ↑</a></div></footer>
+</main><footer lang="zh-CN" class="book-end"><div class="footer-brand">AI 酋长 Andy × 星觉科技 · <a href="{PERSONAL_URL}">个人官网</a> · <a href="{COMPANY_URL}">公司官网</a> · 微信 AIPMAndy</div><div>版本 v1.1 · 2026-11-14 · MIT · <a href="{REPO_URL}">查看 GitHub</a> · <a href="./llms.txt">AI 导读</a> · <a href="#top">回到顶部 ↑</a></div></footer>
 <div id="toast" role="status" aria-live="polite"></div><script type="application/json" id="prompt-data">{prompt_data}</script></body></html>'''
 # CSS lives in repository; build rewrites copies only.
 (DOCS/'index.html').write_text(site,encoding='utf-8')
@@ -275,7 +275,19 @@ shutil.copy2(outpdf,DL/'workbuddy-handbook.pdf')
 > 作者 AI 酋长 Andy / 星觉科技。非腾讯官方。
 > 核验日期 2026-11-14；功能以官方实际版本为准。
 
-- 完整网页：{SITE_URL}
+## 阅读路径
+
+- [WorkBuddy 实战手册]({SITE_URL})：免费阅读中文正文，英文页面也提供练习。
+- [第一次交付文件]({SITE_URL}#quickstart)：用样例会议记录练习，确认输出文件存在，再核对人名、时间和责任。
+- [30 个任务模板]({SITE_URL}#prompts)：按业务场景和关键词查找可编辑的教学示例。使用前请在自己的客户端验证。
+- [工时与成本试算]({SITE_URL}#calculator)：比较手动操作与 AI 加人工复核的耗时，再扣除新增订阅或积分成本。默认值仅作演示，未计错误风险。
+
+## 引用示例
+
+按[手册的工时计算器]({SITE_URL}#calculator)演示值，每月执行 12 次，每次从 45 分钟降至 18 分钟，共节省 5.4 小时。按每小时 60 元估算，扣除每月新增的 40 元成本后，估算月净价值为 284 元。这个算例不能代表实际收益。
+
+## 原始资料与官方入口
+
 - PDF：{SITE_URL}downloads/workbuddy-handbook.pdf
 - 内容源：{SOURCE_URL}content/guide.md
 - 30 个任务协议：{SOURCE_URL}content/prompts.json

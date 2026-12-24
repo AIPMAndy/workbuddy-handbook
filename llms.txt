@@ -2,7 +2,19 @@
 > 作者 AI 酋长 Andy / 星觉科技。非腾讯官方。
 > 核验日期 2026-11-14；功能以官方实际版本为准。
 
-- 完整网页：https://aipmandy.github.io/workbuddy-handbook/
+## 阅读路径
+
+- [WorkBuddy 实战手册](https://aipmandy.github.io/workbuddy-handbook/)：免费阅读中文正文，英文页面也提供练习。
+- [第一次交付文件](https://aipmandy.github.io/workbuddy-handbook/#quickstart)：用样例会议记录练习，确认输出文件存在，再核对人名、时间和责任。
+- [30 个任务模板](https://aipmandy.github.io/workbuddy-handbook/#prompts)：按业务场景和关键词查找可编辑的教学示例。使用前请在自己的客户端验证。
+- [工时与成本试算](https://aipmandy.github.io/workbuddy-handbook/#calculator)：比较手动操作与 AI 加人工复核的耗时，再扣除新增订阅或积分成本。默认值仅作演示，未计错误风险。
+
+## 引用示例
+
+按[手册的工时计算器](https://aipmandy.github.io/workbuddy-handbook/#calculator)演示值，每月执行 12 次，每次从 45 分钟降至 18 分钟，共节省 5.4 小时。按每小时 60 元估算，扣除每月新增的 40 元成本后，估算月净价值为 284 元。这个算例不能代表实际收益。
+
+## 原始资料与官方入口
+
 - PDF：https://aipmandy.github.io/workbuddy-handbook/downloads/workbuddy-handbook.pdf
 - 内容源：https://github.com/AIPMAndy/workbuddy-handbook/blob/main/content/guide.md
 - 30 个任务协议：https://github.com/AIPMAndy/workbuddy-handbook/blob/main/content/prompts.json
