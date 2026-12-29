@@ -141,7 +141,7 @@ PDF 与站点取自 **同一个 `content/guide.md`** 和 `content/prompts.json`�
 
 ## 作者与联系
 
-教程**完全免费阅读、无需加微信**。作者 **AI酋长Andy**，流量 AI 联合创始人、星觉 AI 创始人，星觉科技，北京。更多内容：[个人官网 metaver.vip](https://metaver.vip/) · [星觉科技 www.a6no1.cn](https://www.a6no1.cn/) · 公众号搜索 **AI 酋长 Andy** · 个人微信 **`AIPMAndy`**。
+教程**完全免费阅读、无需加微信**。作者 **AI酋长Andy**，流量 AI 联合创始人、星觉 AI 创始人，星觉科技，北京。更多内容：[个人官网 metaver.vip](https://metaver.vip/) · [星觉科技 www.a6no1.cn](https://www.a6no1.cn/) · 公众号搜索 **AI酋长Andy** · 个人微信 **`AIPMAndy`**。
 
 本项目采用 [MIT License](LICENSE)，不涉及腾讯产品商标和服务许可的授权。
 
