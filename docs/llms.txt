@@ -2,12 +2,24 @@
 > 作者 AI酋长Andy / 星觉科技。非腾讯官方。
 > 核验日期 2026-11-14；功能以官方实际版本为准。
 
+## 只读练习 · 每月做 12 份报告，扣掉工具费能省多少？
+
+- [看简答与推导](https://aipmandy.github.io/workbuddy-handbook/#worked-example) · [Worked example](https://aipmandy.github.io/workbuddy-handbook/?lang=en#worked-example)
+- 模拟输入　英文练习假设手动每份 45 分钟，使用工具后含复核 18 分钟。每小时估值 30 美元，月成本 42 美元。
+- 预期输出　每月省时 12 × (45 − 18) ÷ 60 = 5.4 小时。扣费后估算净值为 5.4 × 30 − 42 = 120 美元。
+- 例外与边界　缺少工时或费用先补齐，保留负结果。中文计算器用人民币示例，两组数据分开计算。试算不代表实际收入。
+- [英文原题](https://aipmandy.github.io/workbuddy-handbook/?lang=en#practice-check)　hours = 5.4 · net = 120
+- [延伸阅读 · 人民币试算示例](https://aipmandy.github.io/workbuddy-handbook/?lang=zh#calculator) · [原始资料 · content/guide.md](https://github.com/AIPMAndy/workbuddy-handbook/blob/main/content/guide.md)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- What is the monthly saving after tool costs? For 12 reports, compare 45 minutes manually with 18 minutes including review. Assume $30 per hour and $42 in monthly costs. Time saved is 12 × (45 − 18) ÷ 60 = 5.4 hours. Estimated net value is 5.4 × $30 − $42 = $120 per month. Fill missing times and costs first and keep negative results. The Chinese calculator uses a separate CNY example. Neither estimate is actual income.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
+
 ## 阅读路径
 
 - [WorkBuddy 实战手册](https://aipmandy.github.io/workbuddy-handbook/)：免费阅读中文正文，英文页面也提供练习。
 - [第一次交付文件](https://aipmandy.github.io/workbuddy-handbook/#quickstart)：用样例会议记录练习，确认输出文件存在，再核对人名、时间和责任。
 - [30 个任务模板](https://aipmandy.github.io/workbuddy-handbook/#prompts)：按业务场景和关键词查找可编辑的教学示例。使用前请在自己的客户端验证。
-- [工时与成本试算](https://aipmandy.github.io/workbuddy-handbook/#calculator)：比较手动操作与 AI 加人工复核的耗时，再扣除新增订阅或积分成本。默认值仅作演示，未计错误风险。
+- [工时与成本试算](https://aipmandy.github.io/workbuddy-handbook/#calculator)：比较手动操作与 AI 加人工复核的耗时，再扣除新增订阅或积分成本。默认值仅作演示，未计错误风险。每月次数为 0 至 100000 的整数。两项耗时按整分钟输入，每小时估值和月成本按整元输入。缺项或负值须先修正，结果可以为负。
 
 ## 引用示例
 

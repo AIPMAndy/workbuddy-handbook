@@ -60,7 +60,30 @@ site=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta nam
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org','@type':'TechArticle','headline':'WorkBuddy 从零到精通：普通人用 AI Agent 完成真实工作的实战手册','dateModified':'2026-11-14','datePublished':'2026-11-14','inLanguage':'zh-CN','author':{'@type':'Person','name':'AI酋长Andy','url':'https://metaver.vip/'},'publisher':{'@type':'Organization','name':'星觉科技','url':'https://www.a6no1.cn/'},'isAccessibleForFree':True,'mainEntityOfPage':SITE_URL,'image':OG_IMAGE},ensure_ascii=False)}</script><meta property="og:image:alt" content="WorkBuddy 实战手册 · 工时试算与 30 份任务模板｜Andy">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:locale:alternate" content="en_US">
-<script src="assets/app.js" defer blocking="render"></script></head><body>
+<script src="assets/app.js" defer blocking="render"></script><style>
+html:has(#worked-example:target){{scroll-behavior:auto}}
+#worked-example{{background:var(--sheet);color:var(--type);font-family:var(--bodyface);scroll-margin-top:1rem;overflow-wrap:anywhere}}
+#worked-example .book-in{{padding-block:clamp(22px,3vw,38px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}}
+#worked-example h2{{color:inherit;margin:0 0 .5em;font:600 clamp(19px,2vw,25px)/1.4 var(--bookface);letter-spacing:-.01em}}
+#worked-example p{{margin:.45em 0 0;max-width:76ch;font:400 16px/1.7 var(--bodyface);color:inherit}}
+#worked-example .example-note{{font-size:14px;color:var(--book-muted)}}
+#worked-example details{{background:transparent;color:inherit;border:0;margin:6px 0 0;padding:0;box-shadow:none}}
+#worked-example summary,#worked-example a{{font:600 14px/1.45 var(--bodyface);color:var(--inkmark);cursor:pointer}}
+#worked-example summary{{display:list-item;min-height:44px;padding:12px 0;list-style:revert}}
+#worked-example summary::after{{content:none}}
+#worked-example .example-refs{{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}}
+#worked-example a{{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}}
+#worked-example :focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+</style>
+<style>
+#calc-form .calc-result{{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#calc-form strong{{overflow-wrap:anywhere}}
+#calc-feedback{{font-size:14px;color:#8c2b22;line-height:1.55}}
+#calc-feedback:empty{{display:none}}
+#calc-form [aria-invalid=true]{{border-color:#8c2b22}}
+@media(max-width:420px){{#calc-form .calc-result{{grid-template-columns:1fr}}}}
+</style>
+</head><body>
 <a class="book-skip" href="#main"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
 <header class="book-bar">
   <div class="book-in">
@@ -191,6 +214,34 @@ site=f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta nam
       <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
     </div>
   </div>
+  <section id="worked-example" tabindex="-1">
+    <div class="book-in">
+      <div class="cn-text" lang="zh-CN" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">每月做 12 份报告，扣掉工具费能省多少？</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">每月省时 12 × (45 − 18) ÷ 60 = 5.4 小时。扣费后估算净值为 5.4 × 30 − 42 = 120 美元。</p>
+          <p class="example-note">缺少工时或费用先补齐，保留负结果。中文计算器用人民币示例，两组数据分开计算。试算不代表实际收入。</p>
+        </div>
+        <details><summary>查看模拟输入与出处</summary>
+          <p itemprop="text">英文练习假设手动每份 45 分钟，使用工具后含复核 18 分钟。每小时估值 30 美元，月成本 42 美元。</p>
+          <div class="example-refs"><a itemprop="citation" href="?lang=zh#calculator">人民币试算示例</a><a itemprop="citation" href="https://github.com/AIPMAndy/workbuddy-handbook/blob/main/content/guide.md">查看原文</a><a itemprop="citation" href="?lang=en#practice-check">试做英文原题</a><a href="llms.txt">AI 导读</a></div>
+          <p class="example-note">互动原题需要启用脚本。也可直接按以上样例复核，无需登录。</p>
+        </details>
+      </div>
+      <div class="en-text" lang="en" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">What is the monthly saving after tool costs?</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Time saved is 12 × (45 − 18) ÷ 60 = 5.4 hours. Estimated net value is 5.4 × $30 − $42 = $120 per month.</p>
+          <p class="example-note">Fill missing times and costs first and keep negative results. The Chinese calculator uses a separate CNY example. Neither estimate is actual income.</p>
+        </div>
+        <details><summary>Sample inputs and sources</summary>
+          <p itemprop="text">For 12 reports, compare 45 minutes manually with 18 minutes including review. Assume $30 per hour and $42 in monthly costs.</p>
+          <div class="example-refs"><a itemprop="citation" href="?lang=zh#calculator">CNY calculator (ZH)</a><a itemprop="citation" href="https://github.com/AIPMAndy/workbuddy-handbook/blob/main/content/guide.md">Source notes (ZH)</a><a itemprop="citation" href="?lang=en#practice-check">Check your answer</a><a href="llms.txt">AI reading guide</a></div>
+          <p class="example-note">The interactive check requires JavaScript. You can also verify the example above by hand.</p>
+        </details>
+      </div>
+    </div>
+  </section>
   <section class="lessons-en en-text" lang="en" id="field-index">
       <div class="book-in">
         <div>
@@ -245,7 +296,7 @@ Monthly tool cost   $42</span>
     <div class="read-return en-text" lang="en"><span>Chinese original</span><a href="#field-index">↑ English index</a></div>
 <div class="layout"><aside class="sidebar"><div class="side-title">阅读路径</div><div class="sidebar-note">从任务开始，不必从头背完产品功能。</div><nav aria-label="教程目录">{nav}</nav><div class="sidebar-cta"><b>永久免费阅读</b><p>不加微信也能看完。内容可 fork、改错与贡献。</p><a href="{REPO_URL}">查看源码 ↗</a></div></aside><div class="maincol"><div class="author-meta"><div><strong>AI酋长Andy / 星觉科技 · 独立开源</strong><p>微信 AIPMAndy · 个人成长与企业 AI 落地咨询；教程免费阅读，不强制留资。</p></div><a href="#contact">联系作者 / 官网 →</a></div><section class="quickstart" id="quickstart"><div class="section-kicker">FIRST RESULT · 10 MIN</div><h2>先让 WorkBuddy 交付一个真实文件</h2><p>新建 <code>WorkBuddy-Lab/input/meeting.txt</code>，复制下面的第一份指令；确认文件确实保存在 <code>output/</code>，再继续高级功能。</p><div class="quickstep"><span>01</span>用官方安装包安装，创建专用工作目录</div><div class="quickstep"><span>02</span>选默认权限 + Agent 模式，只读取样例</div><div class="quickstep"><span>03</span>输出 Markdown 文件，核对人名、时间、责任</div><div class="quickstep"><span>04</span>检查文件存在，才算成功</div><a href="#{next((i for i,name in heads if name.startswith('03｜')),'h0')}" class="inline-link">进入第一次实操 →</a></section>
 <section class="prompts" id="prompts"><div class="section-kicker">PROMPT LIBRARY</div><h2>30 个能交付文件的任务模板</h2><p>按场景筛选，直接复制完整任务协议。所有示例都是可编辑教学模板，<strong>不是</strong>声称在每个客户端都已实测通过。</p><div class="filterbar"><label class="field"><span>业务场景</span><select id="category"><option value="all">全部场景</option>{opts}</select></label><label class="field search-field"><span>关键词搜索</span><input id="prompt-search" type="search" placeholder="如：简历 / PPT / 线索 / Skill" autocomplete="off"></label><span id="prompt-count" aria-live="polite">{len(PROMPTS)} 个模板</span></div><div class="prompt-grid">{''.join(prompt_cards)}</div><p id="empty-message" hidden>没有匹配任务，尝试更短的关键词。</p></section>
-<section class="calculator" id="calculator"><div class="section-kicker">VALUE / REALITY CHECK</div><h2>这个任务，真的替你省钱了吗？</h2><p>不要想当然地说“AI 提效 10 倍”。填入自己实测的数据，计算每月净节约的人工成本（不包含错误风险）。输入只在当前网页内计算，不发送给服务器。</p><form id="calc-form"><div class="calc-grid"><label>每月执行次数<input id="frequency" type="number" min="0" max="100000" step="1" value="12"></label><label>过去人工分钟/次<input id="manual" type="number" min="0" step="1" value="45"></label><label>AI + 人工复核分钟/次<input id="agent" type="number" min="0" step="1" value="18"></label><label>人工成本估值（元/小时）<input id="hourly" type="number" min="0" step="1" value="60"></label><label>月度新增订阅/积分成本（元）<input id="cost" type="number" min="0" step="1" value="40"></label></div><div class="calc-result"><div><span>每月净节省时间</span><strong id="saved-hours">5.4</strong><small>小时</small></div><div><span>估算月净价值</span><strong id="net-value">284</strong><small>元，未计错误与风险</small></div></div><div class="calc-fine">这里的默认数值仅用于演示计算器，不代表 WorkBuddy 实测、工资水平或真实回报。</div></form></section>
+<section class="calculator" id="calculator"><div class="section-kicker">VALUE / REALITY CHECK</div><h2>这个任务，真的替你省钱了吗？</h2><p>不要想当然地说“AI 提效 10 倍”。填入自己实测的数据，计算每月净节约的人工成本（不包含错误风险）。输入只在当前网页内计算，不发送给服务器。</p><p id="calc-static">用默认值试算，每月 12 次，每次从 45 分钟降至 18 分钟，节省 12 × (45 − 18) ÷ 60 = 5.4 小时。按每小时 60 元估算，扣除 40 元月成本后为 284 元，未计算错误风险。启用脚本后可更改输入。</p><form id="calc-form" hidden><div class="calc-grid"><label>每月执行次数<input id="frequency" type="number" required aria-describedby="calc-feedback" min="0" max="100000" step="1" value="12"></label><label>过去人工分钟/次<input id="manual" type="number" required aria-describedby="calc-feedback" min="0" step="1" value="45"></label><label>AI + 人工复核分钟/次<input id="agent" type="number" required aria-describedby="calc-feedback" min="0" step="1" value="18"></label><label>人工成本估值（元/小时）<input id="hourly" type="number" required aria-describedby="calc-feedback" min="0" step="1" value="60"></label><label>月度新增订阅/积分成本（元）<input id="cost" type="number" required aria-describedby="calc-feedback" min="0" step="1" value="40"></label></div><p id="calc-feedback" role="status" aria-live="polite"></p><div class="calc-result" aria-live="polite"><div><span>每月净节省时间</span><strong id="saved-hours">5.4</strong><small>小时</small></div><div><span>估算月净价值</span><strong id="net-value">284</strong><small>元，未计错误与风险</small></div></div><div class="calc-fine">这里的默认数值仅用于演示计算器，不代表 WorkBuddy 实测、工资水平或真实回报。</div></form></section>
 <section class="guide" id="guide"><div class="section-kicker">FULL HANDBOOK</div><h2 class="intro-title">完整实战手册</h2><p class="intro-description">以下全部为正文，不锁章节、不需要登录。可按左侧目录阅读，或搜索浏览器页面查找关键词。</p><article class="prose">{web_content}</article></section>
 <div class="bottom-cta" id="contact"><span>BUILD · VERIFY · SHARE</span><h2>从一个能验收的任务开始，<br>把方法沉淀为自己的资产。</h2><p>手册、PDF、任务模板完全免费。需要一起完善企业 Agent 工作流，再考虑合作。</p><div class="bottom-links"><button id="copy-wechat" data-copy-wechat class="button primary" type="button">复制微信 AIPMAndy</button><a class="button light" href="https://metaver.vip/" target="_blank" rel="noopener">个人官网</a><a class="button light" href="https://www.a6no1.cn/" target="_blank" rel="noopener">星觉科技官网</a><a class="button light" href="{WORKBUDDY_URL}" target="_blank" rel="noopener">WorkBuddy 官方网站</a></div><div class="brand-directory"><div><small>个人微信 / WECHAT</small><span>AIPMAndy · 点击上方复制</span></div><div><small>个人官网 / PERSONAL</small><a href="{PERSONAL_URL}">metaver.vip ↗</a></div><div><small>企业官网 / BUSINESS</small><a href="{COMPANY_URL}">www.a6no1.cn ↗</a></div></div><p class="bottom-small">公众号搜索：AI酋长Andy · <a href="{REPO_URL}">GitHub 开源项目</a> · <a href="{WORKBUDDY_URL}">WorkBuddy 腾讯官方入口</a> · 与腾讯无商业从属关系</p></div></div></div></div>
 </main><footer lang="zh-CN" class="book-end"><div class="footer-brand">AI酋长Andy × 星觉科技 · <a href="{PERSONAL_URL}">个人官网</a> · <a href="{COMPANY_URL}">公司官网</a> · 微信 AIPMAndy</div><div>版本 v1.1 · 2026-11-14 · MIT · <a href="{REPO_URL}">查看 GitHub</a> · <a href="./llms.txt">AI 导读</a> · <a href="#top">回到顶部 ↑</a></div></footer>
@@ -270,17 +321,29 @@ outpdf=ROOT/'downloads/workbuddy-handbook.pdf'
 HTML(string=print_html,base_url=str(print_dir)).write_pdf(str(outpdf),stylesheets=[str(print_dir/'print.css')])
 shutil.copy2(outpdf,DL/'workbuddy-handbook.pdf')
 (DOCS/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+SITE_URL+'sitemap.xml\n',encoding='utf-8')
-(DOCS/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc><lastmod>2026-11-14</lastmod></url></urlset>',encoding='utf-8')
+(DOCS/'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>{SITE_URL}</loc></url></urlset>',encoding='utf-8')
 (DOCS/'llms.txt').write_text(f'''# WorkBuddy 从零到精通（独立开源中文攻略）
 > 作者 AI酋长Andy / 星觉科技。非腾讯官方。
 > 核验日期 2026-11-14；功能以官方实际版本为准。
+
+## 只读练习 · 每月做 12 份报告，扣掉工具费能省多少？
+
+- [看简答与推导](https://aipmandy.github.io/workbuddy-handbook/#worked-example) · [Worked example](https://aipmandy.github.io/workbuddy-handbook/?lang=en#worked-example)
+- 模拟输入　英文练习假设手动每份 45 分钟，使用工具后含复核 18 分钟。每小时估值 30 美元，月成本 42 美元。
+- 预期输出　每月省时 12 × (45 − 18) ÷ 60 = 5.4 小时。扣费后估算净值为 5.4 × 30 − 42 = 120 美元。
+- 例外与边界　缺少工时或费用先补齐，保留负结果。中文计算器用人民币示例，两组数据分开计算。试算不代表实际收入。
+- [英文原题](https://aipmandy.github.io/workbuddy-handbook/?lang=en#practice-check)　hours = 5.4 · net = 120
+- [延伸阅读 · 人民币试算示例](https://aipmandy.github.io/workbuddy-handbook/?lang=zh#calculator) · [原始资料 · content/guide.md](https://github.com/AIPMAndy/workbuddy-handbook/blob/main/content/guide.md)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- What is the monthly saving after tool costs? For 12 reports, compare 45 minutes manually with 18 minutes including review. Assume $30 per hour and $42 in monthly costs. Time saved is 12 × (45 − 18) ÷ 60 = 5.4 hours. Estimated net value is 5.4 × $30 − $42 = $120 per month. Fill missing times and costs first and keep negative results. The Chinese calculator uses a separate CNY example. Neither estimate is actual income.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
 
 ## 阅读路径
 
 - [WorkBuddy 实战手册]({SITE_URL})：免费阅读中文正文，英文页面也提供练习。
 - [第一次交付文件]({SITE_URL}#quickstart)：用样例会议记录练习，确认输出文件存在，再核对人名、时间和责任。
 - [30 个任务模板]({SITE_URL}#prompts)：按业务场景和关键词查找可编辑的教学示例。使用前请在自己的客户端验证。
-- [工时与成本试算]({SITE_URL}#calculator)：比较手动操作与 AI 加人工复核的耗时，再扣除新增订阅或积分成本。默认值仅作演示，未计错误风险。
+- [工时与成本试算]({SITE_URL}#calculator)：比较手动操作与 AI 加人工复核的耗时，再扣除新增订阅或积分成本。默认值仅作演示，未计错误风险。每月次数为 0 至 100000 的整数。两项耗时按整分钟输入，每小时估值和月成本按整元输入。缺项或负值须先修正，结果可以为负。
 
 ## 引用示例
 

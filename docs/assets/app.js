@@ -23,7 +23,38 @@ function toast(t){const el=document.getElementById('toast');el.textContent=t;el.
 async function copyText(text){try{await navigator.clipboard.writeText(text);toast('已复制到剪贴板');}catch{const el=document.createElement('textarea');el.value=text;el.setAttribute('readonly','');el.style.position='fixed';el.style.opacity='0';document.body.appendChild(el);el.select();const ok=document.execCommand('copy');el.remove();toast(ok?'已复制到剪贴板':'复制失败，请展开模板手动复制');}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(b)copyText(prompts[b.dataset.copy]);});
 document.addEventListener('click',e=>{if(e.target.closest('[data-copy-wechat]'))copyText('AIPMAndy');});
-const ids=['frequency','manual','agent','hourly','cost'];const inps=ids.map(id=>document.getElementById(id));function calculate(){let [frequency,manual,agent,hourly,cost]=inps.map(el=>Math.max(0,Number(el.value)||0));let hours=frequency*(manual-agent)/60,net=hours*hourly-cost;document.getElementById('saved-hours').textContent=hours.toLocaleString('zh-CN',{maximumFractionDigits:1});document.getElementById('net-value').textContent=net.toLocaleString('zh-CN',{maximumFractionDigits:0});}
+const ids=['frequency','manual','agent','hourly','cost'];const inps=ids.map(id=>document.getElementById(id));document.getElementById('calc-form').hidden=false;
+document.getElementById('calc-static').hidden=true;
+function validAmount(el){
+  return el.value!=='' && el.validity.valid && Number.isSafeInteger(el.valueAsNumber);
+}
+function calculate(){
+  const warning=document.getElementById('calc-feedback');
+  const time=document.getElementById('saved-hours');
+  const estimate=document.getElementById('net-value');
+  const invalid=inps.filter(el=>!validAmount(el));
+  inps.forEach(el=>el.setAttribute('aria-invalid',String(invalid.includes(el))));
+  function pause(message){
+    warning.textContent=message;
+    time.textContent=estimate.textContent='—';
+  }
+  if(invalid.length){
+    const field=invalid[0];
+    const name=field.labels[0].textContent.trim();
+    pause('请检查“'+name+'”，'+(field.id==='frequency'?'填写 0 至 100000 之间的整数。':'填写非负整数，不能留空。'));
+    return;
+  }
+  const [frequency,manual,agent,hourly,cost]=inps.map(el=>el.valueAsNumber);
+  const minutes=frequency*(manual-agent);
+  const net=minutes/60*hourly-cost;
+  if(!Number.isSafeInteger(minutes)||Math.abs(net)>Number.MAX_SAFE_INTEGER){
+    pause('数值过大，无法可靠估算。请核对次数、时间和费用。');
+    return;
+  }
+  warning.textContent='';
+  time.textContent=(minutes/60).toLocaleString('zh-CN',{maximumFractionDigits:1});
+  estimate.textContent=net.toLocaleString('zh-CN',{maximumFractionDigits:2});
+}
 inps.forEach(el=>el.addEventListener('input',calculate));document.getElementById('calc-form').addEventListener('submit',e=>e.preventDefault());calculate();
 
 
@@ -149,9 +180,24 @@ inps.forEach(el=>el.addEventListener('input',calculate));document.getElementById
     field.addEventListener('input',renderTask);
     return {control,field,label,max};
   });
+  function timeInputsOK(){
+    if(!fields.every(({field})=>validAmount(field)))return false;
+    const [n,b,a]=fields.map(({field})=>field.valueAsNumber);
+    return Number.isSafeInteger(n*(b-a));
+  }
   function renderTask() {
+    if(!timeInputsOK()){
+      fields.forEach(({label,field})=>{label.textContent=validAmount(field)?field.value:'—'});
+      one('#time-metric').textContent=t('请检查输入','Check the inputs');
+      one('#time-balance').textContent='—';
+      one('#time-percent').textContent=t('请检查每月次数和两项耗时','Check the run count and both durations.');
+      one('.time-result').classList.remove('over');
+      all('.time-bars i').forEach(bar=>bar.classList.remove('lit'));
+      takeaway.update();
+      return;
+    }
     const [runs,before,after] = fields.map(({control,field,label,max}) => {
-      const n = Math.max(0,Number(field.value)||0);
+      const n = field.valueAsNumber;
       control.max = Math.max(max,Math.ceil(n));
       control.value = n;
       label.textContent = n.toLocaleString(t('zh-CN','en'));
@@ -398,7 +444,7 @@ inps.forEach(el=>el.addEventListener('input',calculate));document.getElementById
       return address.href;
     }
     function selection(){
-      const [n,b,a]=fields.map(item=>Math.max(0,Number(item.field.value)||0));
+      const [n,b,a]=fields.map(item=>item.field.valueAsNumber);
       const delta=Number((n*(b-a)).toFixed(2));
       const duration=text('#time-metric')+' '+text('#time-balance')+t(' 小时',' h');
       const steps=t('每月 '+n+' 次。手动每次 '+b+' 分钟，AI 加复核每次 '+a+' 分钟。',n+' runs per month. Manual time '+b+' min per run, assisted time including review '+a+' min.');
@@ -446,6 +492,12 @@ inps.forEach(el=>el.addEventListener('input',calculate));document.getElementById
       get('note').textContent='';
     }
     function update(){
+      open.disabled=!timeInputsOK();
+      if(open.disabled){
+        sheet.hidden=true;
+        open.setAttribute('aria-expanded','false');
+        return;
+      }
       const key=JSON.stringify([...current])+fields.map(x=>x.field.value).join('/');
       if(key!==previous){
         boxes.forEach(el=>el.checked=false);
@@ -486,6 +538,7 @@ inps.forEach(el=>el.addEventListener('input',calculate));document.getElementById
       sum();
     }
     function reveal(focus){
+      if(open.disabled)return;
       sheet.hidden=false;
       open.setAttribute('aria-expanded','true');
       if(focus){
